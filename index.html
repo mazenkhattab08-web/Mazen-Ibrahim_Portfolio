@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mazen Khattab | Industrial Automation Engineer</title>
+  <meta name="description" content="Portfolio of Mazen Khattab - Mechatronics & Industrial Automation Engineer specializing in Classic Control, Siemens PLC (LAD, STL, SCL, FBD), VFD, HMI, WinCC SCADA, Industrial Instrumentation, and Industrial Communication." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #070d19;
+      --bg-secondary: #0d1626;
+      --bg-card: #111d32;
+      --bg-card-hover: #162540;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-cyan: #38bdf8;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-border: rgba(59, 130, 246, 0.35);
+      --border-color: rgba(148, 163, 184, 0.14);
+      --grid-color: rgba(56, 189, 248, 0.045);
+      --shadow-card: 0 12px 32px -8px rgba(2, 6, 23, 0.65);
+      --status-green: #10b981;
+      --nav-bg: rgba(7, 13, 25, 0.85);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-cyan: #0284c7;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --accent-border: rgba(37, 99, 235, 0.25);
+      --border-color: rgba(15, 23, 42, 0.1);
+      --grid-color: rgba(37, 99, 235, 0.045);
+      --shadow-card: 0 10px 28px -8px rgba(15, 23, 42, 0.08);
+      --status-green: #059669;
+      --nav-bg: rgba(248, 250, 252, 0.88);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      background-image:
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 40px 40px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-inner {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.04em;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-cyan);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-cyan);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 138px 0 88px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-cyan);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--status-green);
+      box-shadow: 0 0 8px var(--status-green);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.35rem, 4.5vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 12px;
+    }
+
+    .hero-role {
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      font-weight: 600;
+      color: var(--accent-cyan);
+      margin-bottom: 20px;
+    }
+
+    .hero-bio {
+      color: var(--text-secondary);
+      font-size: 1.03rem;
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 32px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.93rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent-cyan);
+      transform: translateY(-2px);
+    }
+
+    /* Profile Card & PLC Status */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .profile-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-cyan));
+    }
+
+    .profile-photo-box {
+      width: 112px;
+      height: 112px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--bg-secondary), rgba(59, 130, 246, 0.16));
+      border: 1px solid var(--accent-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+    }
+
+    .profile-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .profile-info h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .profile-info p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .profile-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-cyan);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .plc-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .plc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .plc-leds {
+      display: flex;
+      gap: 10px;
+    }
+
+    .led {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .led-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .led-run .led-dot { background: #10b981; box-shadow: 0 0 6px #10b981; }
+    .led-bus .led-dot { background: #38bdf8; box-shadow: 0 0 6px #38bdf8; }
+
+    .plc-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .plc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      font-size: 0.82rem;
+    }
+
+    .plc-tag {
+      color: var(--text-secondary);
+    }
+
+    .plc-val {
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    /* Sections General */
+    section {
+      padding: 84px 0;
+    }
+
+    .section-header {
+      margin-bottom: 44px;
+    }
+
+    .section-label {
+      display: inline-block;
+      color: var(--accent-cyan);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      max-width: 640px;
+      margin-top: 8px;
+      font-size: 0.98rem;
+    }
+
+    /* Experience & Education */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .exp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .exp-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+    }
+
+    .exp-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .exp-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+    }
+
+    .exp-org {
+      color: var(--accent-cyan);
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-top: 2px;
+    }
+
+    .exp-date {
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-cyan);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .exp-list {
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease;
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent-border);
+    }
+
+    .skill-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* Courses Section */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .course-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .course-year {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-cyan);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .course-info h4 {
+      font-size: 0.96rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .course-info p {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+    }
+
+    /* Certificates Section */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .cert-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .cert-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-border);
+    }
+
+    .cert-media {
+      height: 195px;
+      background: linear-gradient(135deg, var(--bg-secondary), rgba(59, 130, 246, 0.12));
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .cert-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cert-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .cert-issuer {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .cert-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .cert-desc {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      flex-grow: 1;
+    }
+
+    /* Projects Filter & Grid */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-border);
+    }
+
+    .project-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .project-cat {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .project-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .project-desc {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+
+    .project-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .project-footer {
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+    }
+
+    .project-link {
+      color: var(--accent-cyan);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .contact-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .contact-value {
+      font-size: 1rem;
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    .contact-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .mini-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-cyan);
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mini-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--bg-secondary);
+        flex-direction: column;
+        padding: 20px;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="monogram">MK</span>
+        <span>Mazen Khattab</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle color theme" title="Switch Dark / Light Mode">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+        <button class="mobile-menu-btn" id="menuBtn" aria-label="Toggle menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="status-badge mono">
+          <span class="status-dot"></span>
+          <span>AVAILABLE FOR AUTOMATION & CONTROL ROLES</span>
+        </div>
+        <h1>Mazen Khattab</h1>
+        <div class="hero-role">Industrial Automation Engineer</div>
+        <p class="hero-bio">
+          Mechatronics graduate and Industrial Automation Engineer specializing in PLC programming (LAD, STL, SCL, FBD), HMI/SCADA systems, industrial instrumentation, classic control, motor drives (VFD), and industrial communication networks. Focused on turning process requirements into reliable, practical engineering solutions.
+        </p>
+        <div class="hero-meta">
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            Tanta, Gharbia, Egypt
+          </span>
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+            B.Sc. Mechatronics Engineering (Very Good)
+          </span>
+        </div>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">Explore Engineering Projects</a>
+          <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+          <!-- [مكان ملف الـ CV]: ضع اسم ملف الـ PDF الخاص بالسيرة الذاتية في نفس المجلد واستبدل # باسم الملف مثل Mazen_Khattab_CV.pdf -->
+          <a href="#" class="btn btn-secondary" download>Download CV</a>
+        </div>
+      </div>
+
+      <!-- Right Column: Personal Photo Card + Control Panel Status -->
+      <div class="hero-right">
+        <div class="profile-card">
+          <div class="profile-photo-box">
+            <img src="photo_2026-10-24_02-49-29.jpg" alt="Mazen Khattab">
+          </div>
+          <div class="profile-info">
+            <h3>Mazen Ibrahim Khattab</h3>
+            <p>Mechatronics & Industrial Automation Engineer</p>
+            <span class="profile-badge mono">Tanta University '26</span>
+          </div>
+        </div>
+
+        <div class="plc-panel">
+          <div class="plc-header mono">
+            <span>CPU_1516F // SYSTEM OVERVIEW</span>
+            <div class="plc-leds">
+              <span class="led led-run"><span class="led-dot"></span>RUN</span>
+              <span class="led led-bus"><span class="led-dot"></span>PROFINET</span>
+            </div>
+          </div>
+          <div class="plc-rows mono">
+            <div class="plc-row">
+              <span class="plc-tag">PLC LANGUAGES</span>
+              <span class="plc-val">LAD / STL / SCL / FBD</span>
+            </div>
+            <div class="plc-row">
+              <span class="plc-tag">PLC & SCADA</span>
+              <span class="plc-val">TIA Portal / WinCC</span>
+            </div>
+            <div class="plc-row">
+              <span class="plc-tag">MOTOR DRIVES</span>
+              <span class="plc-val">Classic Control / VFD</span>
+            </div>
+            <div class="plc-row">
+              <span class="plc-tag">INDUSTRIAL NET</span>
+              <span class="plc-val">Modbus / PROFIBUS / PROFINET</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience & Education -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label mono">// Background & Field Training</span>
+        <h2 class="section-title">Experience & Education</h2>
+      </div>
+
+      <div class="exp-grid">
+        <div class="exp-card">
+          <div class="exp-top">
+            <div>
+              <div class="exp-title">Maintenance & Inspection Trainee</div>
+              <div class="exp-org">Cairo Oil Refining Company (CORC)</div>
+            </div>
+            <span class="exp-date mono">Aug 2025 – Sep 2025</span>
+          </div>
+          <ul class="exp-list">
+            <li>Completed specialized industrial training modules in HSE, Rotating Equipment, and Engineering Inspection.</li>
+            <li>Gained practical knowledge of equipment reliability, preventive maintenance workflows, and asset integrity standards.</li>
+            <li>Applied oil & gas industrial safety procedures during field inspection and equipment operation reviews.</li>
+          </ul>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-top">
+            <div>
+              <div class="exp-title">Automation & Control Room Trainee</div>
+              <div class="exp-org">Agiba Petroleum Company</div>
+            </div>
+            <span class="exp-date mono">Jul 2024 – Aug 2024</span>
+          </div>
+          <ul class="exp-list">
+            <li>Monitored and supervised electrical power systems through the central control room.</li>
+            <li>Utilized industrial monitoring and control systems to track equipment performance, operating data, and system alarms.</li>
+            <li>Observed protection, control, and power distribution coordination while adhering to oil & gas operational safety standards.</li>
+          </ul>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-top">
+            <div>
+              <div class="exp-title">B.Sc. in Mechatronics Engineering</div>
+              <div class="exp-org">Faculty of Engineering, Tanta University – Egypt</div>
+            </div>
+            <span class="exp-date mono">2021 – 2026 | Grade: Very Good (B-)</span>
+          </div>
+          <ul class="exp-list">
+            <li>Graduation Project: <strong>AI-Integrated Smart Wheelchair</strong> combining voice control, obstacle avoidance, and mobile app/joystick navigation.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Skills -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label mono">// Core Competencies</span>
+        <h2 class="section-title">Technical Skills</h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>PLC, HMI & SCADA</h3>
+          <div class="skill-tags">
+            <span class="tag">Ladder (LAD)</span>
+            <span class="tag">STL</span>
+            <span class="tag">SCL</span>
+            <span class="tag">FBD</span>
+            <span class="tag">Siemens S7-1200</span>
+            <span class="tag">Siemens S7-300</span>
+            <span class="tag">TIA Portal</span>
+            <span class="tag">SIMATIC Manager</span>
+            <span class="tag">WinCC SCADA</span>
+            <span class="tag">HMI Design</span>
+            <span class="tag">Factory I/O</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Classic Control & Drives</h3>
+          <div class="skill-tags">
+            <span class="tag">Motor Control Panels</span>
+            <span class="tag">DOL / Forward-Reverse</span>
+            <span class="tag">Star-Delta Starting</span>
+            <span class="tag">Alternating Motors</span>
+            <span class="tag">VFD Commissioning</span>
+            <span class="tag">Analog Speed Control</span>
+            <span class="tag">Protection & Relays</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Instrumentation & Networks</h3>
+          <div class="skill-tags">
+            <span class="tag">Pressure & Temperature</span>
+            <span class="tag">Level & Flow Sensors</span>
+            <span class="tag">Control Valves</span>
+            <span class="tag">PID Control Loops</span>
+            <span class="tag">Sensor Calibration</span>
+            <span class="tag">Modbus</span>
+            <span class="tag">PROFIBUS</span>
+            <span class="tag">PROFINET</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Programming & Embedded</h3>
+          <div class="skill-tags">
+            <span class="tag">C++</span>
+            <span class="tag">Python</span>
+            <span class="tag">Arduino</span>
+            <span class="tag">Embedded Systems</span>
+            <span class="tag">Sensors & Actuators</span>
+            <span class="tag">Control Room Operations</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses & Diplomas -->
+  <section id="courses">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label mono">// Specialized Training</span>
+        <h2 class="section-title">Courses & Diplomas</h2>
+        <p class="section-desc">Practical industrial automation training programs including hands-on workshops at HA Consulting Group.</p>
+      </div>
+
+      <div class="courses-grid">
+        <div class="course-card">
+          <span class="course-year mono">2026</span>
+          <div class="course-info">
+            <h4>Industrial Communication Diploma: Modbus, PROFIBUS & PROFINET</h4>
+            <p>Industrial network protocols, fieldbus architectures, and PLC communication configuration.</p>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <span class="course-year mono">2026</span>
+          <div class="course-info">
+            <h4>Industrial Instrumentation and Control Engineering</h4>
+            <p>Process transmitters (pressure, temperature, level, flow), control valves, PID tuning, and calibration.</p>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <span class="course-year mono">2026</span>
+          <div class="course-info">
+            <h4>Learn Siemens WinCC SCADA Software From Scratch</h4>
+            <p>SCADA screen engineering, tag management, alarm logging, and real-time process visualization.</p>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <span class="course-year mono">2025</span>
+          <div class="course-info">
+            <h4>Learn Siemens PLC S7-1200 | S7-300 | HMI From Scratch</h4>
+            <p>Hardware configuration, LAD/STL/SCL/FBD programming, HMI interfacing, and 3D simulation via Factory I/O.</p>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <span class="course-year mono">2025</span>
+          <div class="course-info">
+            <h4>Motor Drives (VFD)</h4>
+            <p>Parameter setup, acceleration/deceleration ramps, direction control, and analog speed reference.</p>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <span class="course-year mono">2025</span>
+          <div class="course-info">
+            <h4>Classic Control Course</h4>
+            <p>Wiring and testing industrial motor control panels (DOL, Forward/Reverse, Star-Delta, Alternating pumps).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certificates Gallery Section -->
+  <section id="certificates">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label mono">// Verified Credentials</span>
+        <h2 class="section-title">Certificates</h2>
+        <p class="section-desc">Certificates covering Classic Control, PLC, VFD, SCADA, Industrial Instrumentation, and Industrial Communication.</p>
+      </div>
+
+      <div class="certs-grid">
+        <!-- 1. Classic Control Certificate -->
+        <article class="cert-card">
+          <div class="cert-media">
+            <img src="Classic cert.jpg" alt="Classic Control Certificate">
+          </div>
+          <div class="cert-body">
+            <span class="cert-issuer mono">Certificate 01 // 2025</span>
+            <h3 class="cert-title">Classic Control</h3>
+            <p class="cert-desc">Motor control panels, DOL, Forward/Reverse, Star-Delta, and alternating motor circuits.</p>
+            <div class="project-footer">
+              <!-- [مكان رابط الشهادة]: استبدل # برابط الملف أو التحقق -->
+              <a href="#" class="project-link" target="_blank" rel="noopener">View Certificate →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. PLC Certificate -->
+        <article class="cert-card">
+          <div class="cert-media">
+            <img src="PLC cert.jpg" alt="PLC Certificate">
+          </div>
+          <div class="cert-body">
+            <span class="cert-issuer mono">Certificate 02 // 2025</span>
+            <h3 class="cert-title">Siemens PLC (S7-1200 / S7-300 & HMI)</h3>
+            <p class="cert-desc">TIA Portal, SIMATIC Manager, LAD/STL/SCL/FBD programming, HMI, and Factory I/O.</p>
+            <div class="project-footer">
+              <!-- [مكان رابط الشهادة]: استبدل # برابط الملف أو التحقق -->
+              <a href="#" class="project-link" target="_blank" rel="noopener">View Certificate →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. VFD Certificate -->
+        <article class="cert-card">
+          <div class="cert-media">
+            <img src="VFD CErt.jpg" alt="VFD Certificate">
+          </div>
+          <div class="cert-body">
+            <span class="cert-issuer mono">Certificate 03 // 2025</span>
+            <h3 class="cert-title">Motor Drives (VFD)</h3>
+            <p class="cert-desc">Variable Frequency Drive parameterization, ramps, direction control, and analog speed.</p>
+            <div class="project-footer">
+              <!-- [مكان رابط الشهادة]: استبدل # برابط الملف أو التحقق -->
+              <a href="#" class="project-link" target="_blank" rel="noopener">View Certificate →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. SCADA Certificate -->
+        <article class="cert-card">
+          <div class="cert-media">
+            <img src="SCADA cert.jpg" alt="SCADA Certificate">
+          </div>
+          <div class="cert-body">
+            <span class="cert-issuer mono">Certificate 04 // 2026</span>
+            <h3 class="cert-title">Siemens WinCC SCADA</h3>
+            <p class="cert-desc">SCADA supervision screens, tags, alarms, trends, and process monitoring.</p>
+            <div class="project-footer">
+              <!-- [مكان رابط الشهادة]: استبدل # برابط الملف أو التحقق -->
+              <a href="#" class="project-link" target="_blank" rel="noopener">View Certificate →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Instrumentation Certificate -->
+        <article class="cert-card">
+          <div class="cert-media">
+            <img src="instrumentation cert.png" alt="Instrumentation Certificate">
+          </div>
+          <div class="cert-body">
+            <span class="cert-issuer mono">Certificate 05 // 2026</span>
+            <h3 class="cert-title">Industrial Instrumentation</h3>
+            <p class="cert-desc">Pressure, temperature, level, flow transmitters, control valves, PID, and calibration.</p>
+            <div class="project-footer">
+              <!-- [مكان رابط الشهادة]: استبدل # برابط الملف أو التحقق -->
+              <a href="#" class="project-link" target="_blank" rel="noopener">View Certificate →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Communication Certificate -->
+        <article class="cert-card">
+          <div class="cert-media">
+            <img src="Communication cert.png" alt="Communication Certificate">
+          </div>
+          <div class="cert-body">
+            <span class="cert-issuer mono">Certificate 06 // 2026</span>
+            <h3 class="cert-title">Industrial Communication</h3>
+            <p class="cert-desc">Industrial networking protocols including Modbus, PROFIBUS, and PROFINET.</p>
+            <div class="project-footer">
+              <!-- [مكان رابط الشهادة]: استبدل # برابط الملف أو التحقق -->
+              <a href="#" class="project-link" target="_blank" rel="noopener">View Certificate →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Engineering Projects -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label mono">// Practical Work & Simulations</span>
+        <h2 class="section-title">Engineering Projects</h2>
+        <p class="section-desc">Hands-on control panels, PLC/SCADA simulations, instrumentation labs, and mechatronics systems.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Projects (6)</button>
+        <button class="filter-btn" data-filter="control">Classic Control & VFD</button>
+        <button class="filter-btn" data-filter="plc">PLC & SCADA</button>
+        <button class="filter-btn" data-filter="instrumentation">Instrumentation</button>
+        <button class="filter-btn" data-filter="mechatronics">Mechatronics & AI</button>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1: Classic Control -->
+        <article class="project-card" data-category="control">
+          <div class="project-body">
+            <span class="project-cat mono">Classic Control</span>
+            <h3 class="project-title">Industrial Motor Control Panels</h3>
+            <p class="project-desc">
+              Designed, wired, and tested power and control circuits for industrial motor applications including Start/Stop (DOL), Forward/Reverse, Star-Delta starting, 2-motor alternating operation, and 3-motor alternating sequences.
+            </p>
+            <div class="project-tools">
+              <span class="tag">DOL</span>
+              <span class="tag">Forward/Reverse</span>
+              <span class="tag">Star-Delta</span>
+              <span class="tag">2 & 3 Alternating Motors</span>
+            </div>
+            <div class="project-footer">
+              <!-- [مكان رابط الفيديو أو التوثيق]: ضع رابط الفيديو على YouTube أو Google Drive بدلاً من علامة # -->
+              <a href="#" class="project-link" target="_blank" rel="noopener">View Demo / Details →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: PLC & Factory I/O -->
+        <article class="project-card" data-category="plc">
+          <div class="project-body">
+            <span class="project-cat mono">PLC Automation</span>
+            <h3 class="project-title">Automated Process Simulation (PLC & Factory I/O)</h3>
+            <p class="project-desc">
+              Developed control logic using LAD, STL, SCL, and FBD on Siemens TIA Portal and SIMATIC Manager, interfaced with 3D industrial scenes in Factory I/O to automate conveyors, sensors, and sorting actuators.
+            </p>
+            <div class="project-tools">
+              <span class="tag">LAD / STL / SCL / FBD</span>
+              <span class="tag">TIA Portal</span>
+              <span class="tag">SIMATIC Manager</span>
+              <span class="tag">Factory I/O</span>
+            </div>
+            <div class="project-footer">
+              <!-- [مكان رابط فيديو المحاكاة]: ضع رابط فيديو المشروع بدلاً من علامة # -->
+              <a href="#" class="project-link" target="_blank" rel="noopener">Watch Simulation →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: VFD -->
+        <article class="project-card" data-category="control">
+          <div class="project-body">
+            <span class="project-cat mono">Motor Drives</span>
+            <h3 class="project-title">VFD Speed Control & Commissioning</h3>
+            <p class="project-desc">
+              Configured Variable Frequency Drives (VFDs) for AC motor speed regulation, acceleration/deceleration ramp timing, direction reversal, and external analog signal speed control.
+            </p>
+            <div class="project-tools">
+              <span class="tag">VFD Parameters</span>
+              <span class="tag">Accel/Decel Ramps</span>
+              <span class="tag">Analog Control</span>
+              <span class="tag">AC Motors</span>
+            </div>
+            <div class="project-footer">
+              <!-- [مكان رابط فيديو الـ VFD]: ضع رابط الفيديو بدلاً من علامة # -->
+              <a href="#" class="project-link" target="_blank" rel="noopener">View Setup →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4: HMI & SCADA -->
+        <article class="project-card" data-category="plc">
+          <div class="project-body">
+            <span class="project-cat mono">Visualization</span>
+            <h3 class="project-title">HMI & WinCC SCADA Process Monitoring</h3>
+            <p class="project-desc">
+              Designed interactive operator screens in Siemens WinCC SCADA and HMI panels for real-time process visualization, motor status feedback, alarm indicators, and operator control commands.
+            </p>
+            <div class="project-tools">
+              <span class="tag">Siemens WinCC</span>
+              <span class="tag">HMI Panels</span>
+              <span class="tag">Tag Linking</span>
+              <span class="tag">Process Simulation</span>
+            </div>
+            <div class="project-footer">
+              <!-- [مكان رابط فيديو واجهة الـ SCADA]: ضع رابط الفيديو بدلاً من علامة # -->
+              <a href="#" class="project-link" target="_blank" rel="noopener">View Interface →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 5: Instrumentation -->
+        <article class="project-card" data-category="instrumentation">
+          <div class="project-body">
+            <span class="project-cat mono">Process Control</span>
+            <h3 class="project-title">Industrial Instrumentation & Calibration</h3>
+            <p class="project-desc">
+              Practical work with industrial field instruments covering pressure, temperature, level, and flow measurement, control valve operation, PID loop behavior, and sensor calibration procedures.
+            </p>
+            <div class="project-tools">
+              <span class="tag">Pressure / Temp</span>
+              <span class="tag">Level / Flow</span>
+              <span class="tag">Control Valves</span>
+              <span class="tag">PID & Calibration</span>
+            </div>
+            <div class="project-footer">
+              <!-- [مكان رابط تفاصيل أو فيديو المعايرة]: ضع الرابط بدلاً من علامة # -->
+              <a href="#" class="project-link" target="_blank" rel="noopener">View Lab Notes →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 6: Graduation Project -->
+        <article class="project-card" data-category="mechatronics">
+          <div class="project-body">
+            <span class="project-cat mono">Graduation Project</span>
+            <h3 class="project-title">AI-Integrated Smart Wheelchair</h3>
+            <p class="project-desc">
+              Mechatronics graduation project integrating AI voice command recognition, automated ultrasonic obstacle avoidance, and multi-mode navigation via joystick and mobile application.
+            </p>
+            <div class="project-tools">
+              <span class="tag">AI Voice Control</span>
+              <span class="tag">Obstacle Avoidance</span>
+              <span class="tag">Mobile App & Joystick</span>
+              <span class="tag">Arduino / Python</span>
+            </div>
+            <div class="project-footer">
+              <!-- [مكان رابط فيديو مشروع التخرج]: ضع رابط الفيديو بدلاً من علامة # -->
+              <a href="#" class="project-link" target="_blank" rel="noopener">Watch Demo →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label mono">// Direct Channels</span>
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-desc">Feel free to reach out for industrial automation engineering roles, project discussions, or technical inquiries.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div>
+            <div class="contact-label mono">Email Address</div>
+            <div class="contact-value" id="emailText">mazenkhattab03@gmail.com</div>
+          </div>
+          <div class="contact-actions">
+            <a href="mailto:mazenkhattab03@gmail.com" class="mini-btn">Send Email</a>
+            <button class="mini-btn" id="copyEmailBtn">Copy</button>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            <div class="contact-label mono">WhatsApp & Phone</div>
+            <div class="contact-value">+20 101 038 8325</div>
+          </div>
+          <div class="contact-actions">
+            <a href="https://wa.me/201010388325" target="_blank" rel="noopener" class="mini-btn">Message on WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            <div class="contact-label mono">Professional Network</div>
+            <div class="contact-value">LinkedIn Profile</div>
+          </div>
+          <div class="contact-actions">
+            <a href="https://www.linkedin.com/in/mazen-khattab-89b9593aa" target="_blank" rel="noopener" class="mini-btn">Connect on LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Mazen Khattab — Industrial Automation Engineer. Built with clean engineering precision.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Theme Toggle (Default: Dark Mode)
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+
+    const sunIcon = `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`;
+    const moonIcon = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = htmlEl.getAttribute('data-theme');
+      const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      htmlEl.setAttribute('data-theme', nextTheme);
+      themeIcon.innerHTML = nextTheme === 'dark' ? sunIcon : moonIcon;
+    });
+
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Projects Category Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Copy Email Button
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    copyEmailBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText('mazenkhattab03@gmail.com').then(() => {
+        const originalText = copyEmailBtn.textContent;
+        copyEmailBtn.textContent = 'Copied!';
+        setTimeout(() => {
+          copyEmailBtn.textContent = originalText;
+        }, 2000);
+      });
+    });
+  </script>
+</body>
+</html>
